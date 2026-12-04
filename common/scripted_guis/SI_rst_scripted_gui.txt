@@ -1,0 +1,209 @@
+scripted_gui = {
+
+	state_rst_gui = {
+		context_type = selected_state_context
+
+		window_name = "state_rst_container"
+
+		parent_window_name = "countrystateview"
+
+		visible = {
+			always = yes
+		}
+
+		effects = {
+			state_rst_button_click = {
+				ROOT = {
+					if = {
+						limit = {
+							has_country_flag = RST_menu_flag
+						}
+						clr_country_flag = RST_menu_flag
+					}
+					else = {
+						set_country_flag = RST_menu_flag
+					}
+				}
+			}
+		}
+
+		triggers = {
+			state_rst_button_click_enabled = {
+				OR = {
+					has_game_rule = {
+						rule = si_state_resistance_rules
+						option = SI_STATE_RESISTANCE_DEFAULT
+					}
+					has_game_rule = {
+						rule = si_state_resistance_rules
+						option = SI_STATE_RESISTANCE_RESTRICTED
+					}
+				}
+				ROOT = {
+					NOT = {
+						has_country_flag = SI_menu_3_flag
+						has_country_flag = DMZ_menu_flag
+					}
+				}
+			}
+		}
+	}
+
+	state_rst_menu_gui = {
+		context_type = selected_state_context
+
+		window_name = "state_rst_menu_container"
+
+		parent_window_name = "countrystateview"
+
+		visible = {
+			ROOT = {
+				has_country_flag = RST_menu_flag
+			}
+		}
+
+		properties = {
+			rst_operation_last_button = {
+				frame = var:ROOT.rst_display_prev_operation
+			}
+			rst_operation_emblem_button = {
+				frame = var:ROOT.rst_display_operation
+			}
+			rst_operation_next_button = {
+				frame = var:ROOT.rst_display_next_operation
+			}
+		}
+
+		######  ######  ######  ######  ######  ######  ######
+		##      ##      ##      ##      ##        ##    ##
+		######  ######  ######  ######  ##        ##    ######
+		##      ##      ##      ##      ##        ##        ##
+		######  ##      ##      ######  ######    ##    ######
+
+		effects = {
+			rst_menu_cancel_button_click = {
+				ROOT = {
+					clr_country_flag = RST_menu_flag
+				}
+			}
+			rst_arrowdeco_left_button_click = {
+				ROOT = {
+					subtract_from_variable = { THIS.operation_type = 1 }
+
+					SI_rst_align_operations_icons = yes
+				}
+			}
+			rst_arrowdeco_right_button_click = {
+				ROOT = {
+					add_to_variable = { THIS.operation_type = 1 }
+
+					SI_rst_align_operations_icons = yes
+				}
+			}
+			rst_operation_emblem_button_click = {
+				ROOT = {
+					if = {
+						limit = {
+							check_variable = {
+								var = THIS.rst_display_operation
+								value = THIS.operation_type
+								compare = not_equals
+							}
+						}
+						set_variable = { THIS.rst_display_operation = var:THIS.operation_type }
+					}
+					else = {
+						random_list = {
+							95 = {
+								set_variable = { THIS.rst_display_operation = 1 } # You get Cheese.
+							}
+							5 = {
+								set_variable = { THIS.rst_display_operation = 2 } # You like clicking buttons, dont you?
+							}
+						}
+					}
+				}
+			}
+
+			####################################################################################################
+
+			rst_launch_op_button_click = {
+				hidden_effect = {
+					set_variable = { ROOT.rst_target_state = FROM }
+					FROM = {
+						set_variable = { THIS.operation_type = ROOT.operation_type }
+
+						SI_rst_state_set_operation_vars = yes
+					}
+				}
+
+				effect_tooltip = { # This bit might look confusing but thats how it works.
+					custom_effect_tooltip = SI_RST_operation_instant_effect_tt
+					ROOT = { SI_rst_operation_effects_instant = yes }
+
+					custom_effect_tooltip = SI_RST_operation_effect_tt
+					ROOT = { FROM = { SI_rst_operation_effects = yes } }
+				}
+			}
+		}
+
+		######  ####    ######  ######  ######  ######  ####    ######
+          ##    ##  ##    ##    ##      ##      ##      ##  ##  ##
+          ##    ####      ##    ##  ##  ##  ##  ######  ####    ######
+          ##    ##  ##    ##    ##  ##  ##  ##  ##      ##  ##      ##
+          ##    ##  ##  ######  ######  ######  ######  ##  ##  ######
+
+		triggers = {
+			rst_hidden_trigger_button_click_enabled = {
+				ROOT = { SI_RST_gui_cmp_cost = yes }
+				FROM = { SI_RST_operations_triggers = yes }
+			}
+
+			rst_launch_op_button_click_enabled = {
+				OR = {
+					hidden_trigger = { has_global_flag = SI_debug_flag }
+					AND = {
+						ROOT = {
+							custom_trigger_tooltip = {
+								tooltip = SI_RST_tool_no_operation_approved_tt
+								all_owned_state = {
+									check_variable = { THIS.operation_type = 0 }
+								}
+							}
+							NOT = { has_idea = SI_resistance_global_cooldown_idea }
+						}
+						FROM = {
+							NOT = {
+								has_dynamic_modifier = {
+									modifier = SI_RST_operation_cooldown_modifier
+								}
+								is_controlled_by = ROOT
+							}
+							is_owned_by = ROOT
+							controller = { has_war_with = ROOT }
+						}
+						if = {
+							limit = {
+								OR = {
+									check_variable = { ROOT.operation_type = 7 } # Rise Partisans
+									check_variable = { ROOT.operation_type = 8 } # Organise Uprising
+								}
+							}
+							NOT = {
+								has_game_rule = {
+									rule = si_state_resistance_rules
+									option = SI_STATE_RESISTANCE_RESTRICTED
+								}
+							}
+						}
+					}
+				}
+			}
+
+			rst_hidden_trigger_button_visible = {
+				always = no
+			}
+		}
+	}
+
+}

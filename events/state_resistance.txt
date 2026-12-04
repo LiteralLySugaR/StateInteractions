@@ -1,0 +1,113 @@
+add_namespace = rstevents
+
+# country_event = {
+# 	id = rstevents.1
+# 	timeout_days = 14
+# 	is_triggered_only = yes
+
+# 	title = rstevents.1.t
+# 	desc = rstevents.1.desc
+
+# 	option = {
+# 		name = rstevents.1.a
+
+# 		ai_chance = {
+# 			base = 1
+# 		}
+# 	}
+# 	option = {
+# 		name = rstevents.1.b
+
+# 		ai_chance = {
+# 			base = 1
+# 		}
+# 	}
+# }
+
+country_event = { # Our Garrisons Commander killed
+	id = rstevents.1
+	timeout_days = 14
+	is_triggered_only = yes
+
+	minor_flavor = yes
+
+	title = rstevents.1.t
+	desc = rstevents.1.desc
+
+	option = { # Damn partisans
+		name = rstevents.1.a
+
+		add_war_support = -0.02
+
+		SI_RST_event_var_clearing = yes
+
+		ai_chance = {
+			base = 3
+		}
+	}
+	option = { # Present him as a war hero
+		name = rstevents.1.b
+
+		add_war_support = -0.01
+		add_political_power = -75
+
+		SI_RST_event_var_clearing = yes
+
+		ai_chance = {
+			base = 1
+
+			modifier = {
+				add = 1
+				has_political_power > 80
+			}
+			modifier = {
+				add = 1
+				has_war_support < 0.6
+			}
+		}
+	}
+}
+
+country_event = { # Partisans Rise
+	id = rstevents.2
+	timeout_days = 14
+	is_triggered_only = yes
+
+	title = rstevents.2.t
+	desc = rstevents.2.desc
+
+	option = { # Well, shit.
+		name = rstevents.2.a
+
+		add_war_support = -0.05
+		add_stability = -0.05
+
+		SI_RST_event_var_clearing = yes
+
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = { # Partisans Uprising
+	id = rstevents.3
+	timeout_days = 14
+	is_triggered_only = yes
+
+	title = rstevents.3.t
+	desc = rstevents.3.desc
+
+	option = { # OHH HELL NAH
+		name = rstevents.3.a
+
+		add_war_support = -0.1
+		add_stability = -0.1
+
+		SI_RST_event_var_clearing = yes
+
+		ai_chance = {
+			base = 1
+		}
+	}
+}

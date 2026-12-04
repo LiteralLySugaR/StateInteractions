@@ -37,6 +37,7 @@ scripted_gui = {
 				ROOT = {
 					NOT = {
 						has_country_flag = DMZ_menu_flag
+						has_country_flag = RST_menu_flag
 					}
 				}
 			}
@@ -76,15 +77,7 @@ scripted_gui = {
 		effects = {
 			sr_menu_cancel_button_click = {
 				ROOT = {
-					if = {
-						limit = {
-							has_country_flag = SI_menu_3_flag
-						}
-						clr_country_flag = SI_menu_3_flag
-					}
-					else = {
-						set_country_flag = SI_menu_3_flag
-					}
+					clr_country_flag = SI_menu_3_flag
 				}
 			}
 			sr_display_cancel_button_click = {

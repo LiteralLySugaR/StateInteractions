@@ -1,0 +1,82 @@
+SI_RST_operations_triggers = {
+	if = {
+		limit = {
+			check_variable = { ROOT.operation_type = 7 } # Rise Partisans
+		}
+		resistance > 40.0
+		has_army_manpower = {
+			size > 80000
+		}
+		state_population_k > 120
+		NOT = {
+			has_game_rule = {
+				rule = si_state_resistance_rules
+				option = SI_STATE_RESISTANCE_RESTRICTED
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { ROOT.operation_type = 8 } # Organise Uprising
+		}
+		resistance > 80.0
+		has_army_manpower = {
+			size > 180000
+		}
+		state_population_k > 240
+		NOT = {
+			has_game_rule = {
+				rule = si_state_resistance_rules
+				option = SI_STATE_RESISTANCE_RESTRICTED
+			}
+		}
+	}
+	else = {
+		custom_trigger_tooltip = {
+			tooltip = SI_RST_no_triggers_tt
+
+			always = yes
+		}
+	}
+}
+SI_RST_gui_cmp_cost = {
+	if = {
+		limit = {
+			check_variable = { ROOT.operation_type = 3 }
+		}
+		command_power > var:global.rst_operation_raise_insurrection_cost
+	}
+	else_if = {
+		limit = {
+			check_variable = { ROOT.operation_type = 4 }
+		}
+		command_power > var:global.rst_operation_garrisons_commander_cost
+	}
+	else_if = {
+		limit = {
+			check_variable = { ROOT.operation_type = 5 }
+		}
+		command_power > var:global.rst_operation_factory_sabotage_cost
+	}
+	else_if = {
+		limit = {
+			check_variable = { ROOT.operation_type = 6 }
+		}
+		command_power > var:global.rst_operation_roads_sabotage_cost
+	}
+	else_if = {
+		limit = {
+			check_variable = { ROOT.operation_type = 7 }
+		}
+		command_power > var:global.rst_operation_rise_partisans_cost
+	}
+	else_if = {
+		limit = {
+			check_variable = { ROOT.operation_type = 8 }
+		}
+		command_power > var:global.rst_operation_uprising_cost
+	}
+	else = {
+		command_power > var:global.rst_operation_default_cost
+	}
+}

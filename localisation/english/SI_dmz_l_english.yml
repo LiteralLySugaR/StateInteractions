@@ -72,7 +72,7 @@
   SI_RULE_DMZ_COOLDOWN_DOUBLE:0 "x2.0"
   SI_RULE_DMZ_COOLDOWN_DOUBLE_DESC:0 "Cooldown for State Militarisation Tool usage will be set to x2.0 from its original time."
 
-  SI_dmz_gamerule_default:0 "Default x1.0"
+  SI_dmz_gamerule_default:0 "x1.0"
   SI_dmz_gamerule_half:0 "x0.5"
   SI_dmz_gamerule_oneplushalf:0 "x1.5"
   SI_dmz_gamerule_double:0 "x2.0"

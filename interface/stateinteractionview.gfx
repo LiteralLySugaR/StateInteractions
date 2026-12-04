@@ -116,6 +116,44 @@ spriteTypes = {
 	}
 
 	spriteType = {
+		name = "GFX_SI_sideicon_resistance_icon"
+		textureFile = "gfx/interface/InteractionsSideIconResistance.dds"
+	}
+
+	spriteType = {
+		name = "GFX_SI_resistance_operations_strip"
+		textureFile = "gfx/interface/ResistanceOperationsStrip.dds"
+		noOfFrames = 8
+	}
+
+	spriteType = {
+		name = "GFX_SI_resistance_operations_dim_strip"
+		textureFile = "gfx/interface/ResistanceOperationsDimStrip.dds"
+		noOfFrames = 8
+	}
+
+	spriteType = {
+		name = "GFX_SI_decorative_arrow_strip"
+		textureFile = "gfx/interface/DecorativeArrowStrip.dds"
+		noOfFrames = 2
+	}
+
+	spriteType = {
+		name = "GFX_SI_resistance_operation_header_bg"
+		textureFile = "gfx/interface/ResistanceOperationHeaderBg.dds"
+	}
+
+	spriteType = {
+		name = "GFX_SI_resistance_emblems_scroll_bg"
+		textureFile = "gfx/interface/ResistanceEmblemsBackground.dds"
+	}
+
+	spriteType = {
+		name = "GFX_SI_resistance_send_decision_icon"
+		textureFile = "gfx/interface/ResistanceSendIcon.dds"
+	}
+
+	spriteType = {
 		name = "GFX_SI_dummy_sprite"
 		textureFile = "gfx/interface/SI_resource_divider.dds"
 	}

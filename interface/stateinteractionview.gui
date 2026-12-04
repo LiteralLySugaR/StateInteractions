@@ -1197,10 +1197,6 @@ guiTypes = {
 		buttonType = {
 			name = "state_dmz_button"
 
-			# position = { x = 327 y = 409 }
-
-			# quadTextureSprite = "GFX_SI_resource_transfer_menu"
-
 			position = { x = 459 y = 46 }
 
 			quadTextureSprite = "GFX_SI_sideicon_dmz_icon"
@@ -1490,4 +1486,281 @@ guiTypes = {
 			pdx_tooltip = "SI_dmz_submit_tt"
 		}
 	}
+
+	####    ######  ######  ######  ######  ######  ######  ##  ##  ######  ######
+	##  ##  ##      ##        ##    ##        ##    ##  ##  ### ##  ##      ##
+	####    ######  ######    ##    ######    ##    ######  ######  ##      ######
+	##  ##  ##          ##    ##        ##    ##    ##  ##  ## ###  ##      ##
+	##  ##  ######  ######  ######  ######    ##    ##  ##  ##  ##  ######  ######
+
+	containerWindowType = {
+		name = "state_rst_container"
+
+		buttonType = {
+			name = "state_rst_button"
+
+			position = { x = 459 y = 86 }
+
+			quadTextureSprite = "GFX_SI_sideicon_resistance_icon"
+
+			scale = 0.7
+
+			pdx_tooltip = "SI_rstview_button"
+
+			shortcut = "ctrl+alt+r"
+		}
+	}
+	containerWindowType = {
+		name = "state_rst_menu_container"
+
+		position = { x = 460 y = 4 }
+		
+		size = { width = 380 height = 457 }
+		
+		fade_time = 250
+
+		fade_type = linear
+
+		background = {
+			name = "sr_background"
+
+			spriteType = "GFX_tiled_bg"
+		}
+
+		buttonType = {
+			name = "rst_menu_cancel_button"
+
+			position = {
+				x = 13
+				y = 13
+			}
+
+			spriteType = "GFX_delete_template_button"
+
+			pdx_tooltip = "SI_rstview_button"
+
+			shortcut = "ctrl+alt+r"
+		}
+
+		containerWindowType = {
+			name = "rst_operation_header"
+
+			position = { x = 13 y = 52 }
+
+			size = { width = 354 height = 100 }
+
+			clipping = no
+
+			#background = { name = "sr_background" spriteType = "GFX_tiled_window" }
+
+			instantTextBoxType = {
+				name = "dmz_header"
+
+				position = { x = 0 y = -40 }
+
+				maxWidth = 354
+
+				maxHeight = 60
+
+				fixedsize = yes
+
+				format = centre
+
+				alwaystransparent = yes
+
+				text = SI_RST_resistance_header_text
+
+				font = hoi_30header
+			}
+
+			iconType = {
+				name = "rst_divider_1"
+
+				position = { x = 56 y = 18 }
+
+				spriteType = "GFX_SI_resource_divider"
+			}
+
+			containerWindowType = {
+				name = "rst_emblem_operation"
+
+				position = { x = -78 y = -32% }
+
+				size = { width = 156 height = 100 }
+
+				#background = { name = "sr_background" spriteType = "GFX_tiled_window" }
+
+				orientation = center
+
+				iconType = {
+					name = "rst_emblem_ops_background"
+
+					spriteType = "GFX_SI_resistance_emblems_scroll_bg"
+
+					position = { x = -99 y = 12 }
+				}
+
+				buttonType = {
+					name = "rst_operation_last_button"
+
+					spriteType = "GFX_SI_resistance_operations_dim_strip"
+					frame = 3
+
+					position = { x = -62 y = 12 }
+
+					scale = 0.8
+
+					alwaystransparent = yes
+				}
+
+				buttonType = {
+					name = "rst_operation_emblem_button"
+
+					spriteType = "GFX_SI_resistance_operations_strip"
+					frame = 3
+
+					#alwaystransparent = yes
+
+					position = { x = 28 y = 0 }
+
+					pdx_tooltip = SI_RST_youll_regret_this
+				}
+
+				buttonType = {
+					name = "rst_operation_next_button"
+
+					spriteType = "GFX_SI_resistance_operations_dim_strip"
+					frame = 3
+
+					position = { x = 138 y = 12 }
+
+					scale = 0.8
+
+					alwaystransparent = yes
+				}
+
+				buttonType = {
+					name = "rst_arrowdeco_left_button"
+
+					spriteType = "GFX_SI_decorative_arrow_strip"
+					frame = 1
+
+					position = { x = -100 y = 32 }
+
+					scale = 1
+
+					alwaystransparent = no
+
+					shortcut = "ctrl+alt+z"
+
+					pdx_tooltip = SI_RST_last_operation_text
+				}
+
+				buttonType = {
+					name = "rst_arrowdeco_right_button"
+
+					spriteType = "GFX_SI_decorative_arrow_strip"
+					frame = 2
+
+					position = { x = 217 y = 32 }
+
+					scale = 1
+
+					alwaystransparent = no
+
+					shortcut = "ctrl+alt+x"
+
+					pdx_tooltip = SI_RST_next_operation_text
+				}
+			}
+
+			buttonType = {
+				name = "rst_header_title_button"
+
+				spriteType = "GFX_SI_resistance_operation_header_bg"
+
+				position = { x = 0 y = 100 }
+
+				scale = 1
+
+				alwaystransparent = yes
+
+				buttonFont = hoi_20bs
+
+				buttonText = SI_RST_operation_title
+			}
+
+			iconType = {
+				name = "rst_divider_2"
+
+				position = { x = 56 y = 165 }
+
+				spriteType = "GFX_SI_resource_divider"
+			}
+
+			containerWindowType = {
+				name = "rst_operation_desc_container"
+
+				position = { x = -4 y = 179 }
+
+				size = { width = 362 height = 170 }
+
+				background = { name = "sr_background" spriteType = "GFX_tiled_window" }
+
+				instantTextBoxType = {
+					name = "rst_operation_desc_text"
+
+					position = { x = 13 y = 13}
+
+					maxWidth = 336
+
+					maxHeight = 144
+
+					fixedsize = yes
+
+					format = left
+
+					alwaystransparent = no
+
+					text = SI_RST_operation_desc_text
+
+					borderSize = { x = 5 y = 5 }
+
+					font = hoi_20bs
+				}
+			}
+
+			buttonType = {
+				name = "rst_launch_op_button"
+
+				position = { x = 56 y = 338 }
+
+				quadTextureSprite = "GFX_play_button"
+
+				buttonFont = hoi_20bs
+
+				buttonText = SI_RST_start_operation_text
+
+				pdx_tooltip = SI_RST_launch_op_tt
+
+				shortcut = "ctrl+shift+f"
+			}
+
+			buttonType = {
+				name = "rst_hidden_trigger_button"
+
+				position = { x = 0 y = 0 }
+
+				quadTextureSprite = "GFX_play_button"
+
+				buttonFont = hoi_20bs
+
+				buttonText = SI_RST_start_operation_text
+
+				pdx_tooltip = SI_RST_launch_op_tt
+			}
+		}
+
+	}
+
 }

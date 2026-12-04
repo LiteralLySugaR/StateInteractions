@@ -168,12 +168,9 @@ scripted_gui = {
 
 			state_transfer_mark_button_click_enabled = {
 				OR = {
-					AND = {
-						has_game_rule = {
-							rule = si_state_transfer_rules
-							option = SI_STATE_TRANSFER_DEFAULT
-						}
-						always = yes
+					has_game_rule = {
+						rule = si_state_transfer_rules
+						option = SI_STATE_TRANSFER_DEFAULT
 					}
 					AND = {
 						has_game_rule = {
@@ -1163,7 +1160,7 @@ scripted_gui = {
 					has_global_flag = SI_debug_flag
 					AND = {
 						FROM = {
-							is_owned_by = ROOT
+							is_owned_and_controlled_by = ROOT
 							is_capital = no
 							is_core_of = ROOT
 						}

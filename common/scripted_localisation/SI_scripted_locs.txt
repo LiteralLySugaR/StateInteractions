@@ -655,3 +655,28 @@ defined_text = {
 		localization_key = SI_state_subject_demand_gamerule_default
 	}
 }
+defined_text = {
+	name = SiRstRule
+
+	text = {
+		trigger = {
+			has_game_rule = {
+				rule = si_state_resistance_rules
+				option = SI_STATE_RESISTANCE_DISABLED
+			}
+		}
+		localization_key = SI_state_resistance_gamerule_disabled
+	}
+	text = {
+		trigger = {
+			has_game_rule = {
+				rule = si_state_resistance_rules
+				option = SI_STATE_RESISTANCE_RESTRICTED
+			}
+		}
+		localization_key = SI_state_resistance_gamerule_restricted
+	}
+	text = {
+		localization_key = SI_state_resistance_gamerule_default
+	}
+}

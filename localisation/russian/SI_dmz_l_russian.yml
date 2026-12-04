@@ -72,7 +72,7 @@
   SI_RULE_DMZ_COOLDOWN_DOUBLE:0 "x2.0"
   SI_RULE_DMZ_COOLDOWN_DOUBLE_DESC:0 "Значение перерыва на использование утилиты милитаризации будет x2.0."
 
-  SI_dmz_gamerule_default:0 "По умолчанию x1.0"
+  SI_dmz_gamerule_default:0 "x1.0"
   SI_dmz_gamerule_half:0 "x0.5"
   SI_dmz_gamerule_oneplushalf:0 "x1.5"
   SI_dmz_gamerule_double:0 "x2.0"

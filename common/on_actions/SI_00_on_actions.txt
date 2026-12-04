@@ -548,7 +548,7 @@ on_actions = {
 				set_variable = { THIS.si_demand_state_pp_take = THIS.si_demand_state_pp_required }
 				multiply_variable = { THIS.si_demand_state_pp_take = -1 }
 			}
-			
+
 			every_possible_country = {
 				set_variable = { THIS.si_move_capital_pp_required = 200 }
 				set_variable = { THIS.si_move_capital_pp_take = -200 }
@@ -725,12 +725,99 @@ on_actions = {
 
 			set_variable = { global.DMZ_max_states_var = 5 }
 
+
+			set_variable = { global.rst_operations_amount = 8 }
+			set_variable = { global.rst_operations_lowest = 3 }
+			every_possible_country = {
+
+				set_variable = { THIS.operation_type = 3 }
+				set_variable = { THIS.rst_display_operation = var:THIS.operation_type }
+
+				SI_rst_align_operations_icons = yes
+			}
+
+			set_variable = { global.rst_operation_default_days = 7 }
+			set_variable = { global.rst_operation_default_cost = 5 }
+			set_variable = { global.rst_operation_default_cooldown_days = 20 }
+
+			set_variable = { global.rst_operation_raise_insurrection_days = 20 }
+			set_variable = { global.rst_operation_raise_insurrection_cost = 10 }
+			set_variable = { global.rst_operation_raise_insurrection_cooldown_days = 40 }
+
+			set_variable = { global.rst_operation_garrisons_commander_days = 15 }
+			set_variable = { global.rst_operation_garrisons_commander_cost = 20 }
+			set_variable = { global.rst_operation_garrisons_commander_cooldown_days = 30 }
+
+			set_variable = { global.rst_operation_factory_sabotage_days = 30 }
+			set_variable = { global.rst_operation_factory_sabotage_cost = 25 }
+			set_variable = { global.rst_operation_factory_sabotage_cooldown_days = 60 }
+
+			set_variable = { global.rst_operation_roads_sabotage_days = 45 }
+			set_variable = { global.rst_operation_roads_sabotage_cost = 35 }
+			set_variable = { global.rst_operation_roads_sabotage_cooldown_days = 90 }
+
+			set_variable = { global.rst_operation_rise_partisans_days = 60 }
+			set_variable = { global.rst_operation_rise_partisans_cost = 50 }
+			set_variable = { global.rst_operation_rise_partisans_state_cooldown_days = 90 }
+			set_variable = { global.rst_operation_rise_partisans_op_cooldown_days = 30 }
+
+			set_variable = { global.rst_operation_uprising_days = 120 }
+			set_variable = { global.rst_operation_uprising_cost = 80 }
+			set_variable = { global.rst_operation_uprising_state_cooldown_days = 365 }
+			set_variable = { global.rst_operation_uprising_op_cooldown_days = 90 }
+
+			set_variable = { global.rst_uprising_low_days = 90 }
+			set_variable = { global.rst_uprising_big_days = 180 }
+
+			every_state = {
+				set_variable = { THIS.random_casualties_var = 1000 }
+				set_variable_to_random = {
+					var = var:THIS.random_casualties_var
+					integer = yes
+					min = 50
+					max = 500
+				}
+				multiply_variable = { THIS.random_casualties_var = -1 }
+			}
+
 			clear_variable = global.temp_calc_var
 		}
 	}
 
 	on_daily = {
 		effect = {
+
+			if = {
+				limit = {
+					1 = { is_controlled_by = ROOT }
+				}
+				every_state = {
+					limit = {
+						check_variable = {
+							var = THIS.operation_type
+							value = 0
+							compare = not_equals
+						}
+						controller = { tag = THIS.owner }
+					}
+					set_variable = { THIS.operation_type = 0 }
+					owner = {
+						if = {
+							limit = {
+								check_variable = { THIS.rst_target_state = PREV }
+							}
+							set_variable = { THIS.rst_target_state = 0 }
+						}
+					}
+				}
+				every_state = {
+					limit = {
+						compliance > 0.9
+					}
+					set_variable = { THIS.rst_compliance_var = var:THIS.compliance }
+					round_variable = THIS.rst_compliance_var
+				}
+			}
 
 			if = {
 				limit = {
@@ -862,163 +949,171 @@ on_actions = {
 	on_weekly = {
 		effect = {
 
-			every_possible_country = {
+			if = {
 				limit = {
-					exists = no
-					is_in_array = {
+					1 = { is_controlled_by = ROOT }
+				}
+				every_possible_country = {
+					limit = {
+						exists = no
+						is_in_array = {
+							array = ROOT.dmz_owners_array
+							value = THIS
+						}
+					}
+					remove_from_array = {
 						array = ROOT.dmz_owners_array
 						value = THIS
 					}
 				}
-				remove_from_array = {
-					array = ROOT.dmz_owners_array
-					value = THIS
-				}
-			}
-
-			every_state = {
-				if = {
+				every_state = {
 					limit = {
-						is_demilitarized_zone = no
 						check_variable = {
 							var = THIS.dmz_owner_tag
 							value = 0
 							compare = not_equals
 						}
-						NOT = { has_state_flag = SI_dmz_pending_resolve_flag }
 					}
-					set_variable = { THIS.dmz_owner_tag = 0 }
-				}
-				else_if = { # Anything can happen while the event chain is progressing
-					limit = {
-						var:THIS.dmz_owner_tag = {
-							exists = no
+					if = {
+						limit = {
+							is_demilitarized_zone = no
+							NOT = { has_state_flag = SI_dmz_pending_resolve_flag }
 						}
+						set_variable = { THIS.dmz_owner_tag = 0 }
 					}
-					set_variable = { THIS.dmz_owner_tag = 0 }
-					clr_state_flag = SI_dmz_pending_resolve_flag
+					else_if = { # Anything can happen while the event chain is progressing
+						limit = {
+							var:THIS.dmz_owner_tag = {
+								exists = no
+							}
+						}
+						set_variable = { THIS.dmz_owner_tag = 0 }
+						clr_state_flag = SI_dmz_pending_resolve_flag
+					}
 				}
 
-
-				if = {
-					limit = {
-						OR = {
-							has_state_category = wasteland
-							has_state_category = enclave
-							has_state_category = tiny_island
+				every_state = {
+					if = {
+						limit = {
+							OR = {
+								has_state_category = wasteland
+								has_state_category = enclave
+								has_state_category = tiny_island
+							}
+							check_variable = {
+								var = THIS.si_demand_state_pp_required
+								value = global.si_state_cat_range_01
+								compare = not_equals
+							}
 						}
-						check_variable = {
-							var = THIS.si_demand_state_pp_required
-							value = global.si_state_cat_range_01
-							compare = not_equals
-						}
+						set_variable = { THIS.si_demand_state_pp_required = global.si_state_cat_range_01 }
 					}
-					set_variable = { THIS.si_demand_state_pp_required = global.si_state_cat_range_01 }
-				}
-				if = {
-					limit = {
-						OR = {
-							has_state_category = pastoral
-							has_state_category = small_island
+					if = {
+						limit = {
+							OR = {
+								has_state_category = pastoral
+								has_state_category = small_island
+							}
+							check_variable = {
+								var = THIS.si_demand_state_pp_required
+								value = global.si_state_cat_range_02
+								compare = not_equals
+							}
 						}
-						check_variable = {
-							var = THIS.si_demand_state_pp_required
-							value = global.si_state_cat_range_02
-							compare = not_equals
-						}
+						set_variable = { THIS.si_demand_state_pp_required = global.si_state_cat_range_02 }
 					}
-					set_variable = { THIS.si_demand_state_pp_required = global.si_state_cat_range_02 }
-				}
-				if = {
-					limit = {
-						has_state_category = rural
-						check_variable = {
-							var = THIS.si_demand_state_pp_required
-							value = global.si_state_cat_range_03
-							compare = not_equals
+					if = {
+						limit = {
+							has_state_category = rural
+							check_variable = {
+								var = THIS.si_demand_state_pp_required
+								value = global.si_state_cat_range_03
+								compare = not_equals
+							}
 						}
+						set_variable = { THIS.si_demand_state_pp_required = global.si_state_cat_range_03 }
 					}
-					set_variable = { THIS.si_demand_state_pp_required = global.si_state_cat_range_03 }
-				}
-				if = {
-					limit = {
-						has_state_category = town
-						check_variable = {
-							var = THIS.si_demand_state_pp_required
-							value = global.si_state_cat_range_04
-							compare = not_equals
+					if = {
+						limit = {
+							has_state_category = town
+							check_variable = {
+								var = THIS.si_demand_state_pp_required
+								value = global.si_state_cat_range_04
+								compare = not_equals
+							}
 						}
+						set_variable = { THIS.si_demand_state_pp_required = global.si_state_cat_range_04 }
 					}
-					set_variable = { THIS.si_demand_state_pp_required = global.si_state_cat_range_04 }
-				}
-				if = {
-					limit = {
-						has_state_category = large_town
-						check_variable = {
-							var = THIS.si_demand_state_pp_required
-							value = global.si_state_cat_range_05
-							compare = not_equals
+					if = {
+						limit = {
+							has_state_category = large_town
+							check_variable = {
+								var = THIS.si_demand_state_pp_required
+								value = global.si_state_cat_range_05
+								compare = not_equals
+							}
 						}
+						set_variable = { THIS.si_demand_state_pp_required = global.si_state_cat_range_05 }
 					}
-					set_variable = { THIS.si_demand_state_pp_required = global.si_state_cat_range_05 }
-				}
-				if = {
-					limit = {
-						has_state_category = city
-						check_variable = {
-							var = THIS.si_demand_state_pp_required
-							value = global.si_state_cat_range_06
-							compare = not_equals
+					if = {
+						limit = {
+							has_state_category = city
+							check_variable = {
+								var = THIS.si_demand_state_pp_required
+								value = global.si_state_cat_range_06
+								compare = not_equals
+							}
 						}
+						set_variable = { THIS.si_demand_state_pp_required = global.si_state_cat_range_06 }
 					}
-					set_variable = { THIS.si_demand_state_pp_required = global.si_state_cat_range_06 }
-				}
-				if = {
-					limit = {
-						has_state_category = large_city
-						check_variable = {
-							var = THIS.si_demand_state_pp_required
-							value = global.si_state_cat_range_07
-							compare = not_equals
+					if = {
+						limit = {
+							has_state_category = large_city
+							check_variable = {
+								var = THIS.si_demand_state_pp_required
+								value = global.si_state_cat_range_07
+								compare = not_equals
+							}
 						}
+						set_variable = { THIS.si_demand_state_pp_required = global.si_state_cat_range_07 }
 					}
-					set_variable = { THIS.si_demand_state_pp_required = global.si_state_cat_range_07 }
-				}
-				if = {
-					limit = {
-						has_state_category = metropolis
-						check_variable = {
-							var = THIS.si_demand_state_pp_required
-							value = global.si_state_cat_range_08
-							compare = not_equals
+					if = {
+						limit = {
+							has_state_category = metropolis
+							check_variable = {
+								var = THIS.si_demand_state_pp_required
+								value = global.si_state_cat_range_08
+								compare = not_equals
+							}
 						}
+						set_variable = { THIS.si_demand_state_pp_required = global.si_state_cat_range_08 }
 					}
-					set_variable = { THIS.si_demand_state_pp_required = global.si_state_cat_range_08 }
-				}
-				if = {
-					limit = {
-						has_state_category = megalopolis
-						check_variable = {
-							var = THIS.si_demand_state_pp_required
-							value = global.si_state_cat_range_09
-							compare = not_equals
+					if = {
+						limit = {
+							has_state_category = megalopolis
+							check_variable = {
+								var = THIS.si_demand_state_pp_required
+								value = global.si_state_cat_range_09
+								compare = not_equals
+							}
 						}
+						set_variable = { THIS.si_demand_state_pp_required = global.si_state_cat_range_09 }
 					}
-					set_variable = { THIS.si_demand_state_pp_required = global.si_state_cat_range_09 }
-				}
-				if = {
-					limit = {
-						check_variable = {
-							var = THIS.si_demand_state_pp_required
-							value = 0
-							compare = equals
+					if = {
+						limit = {
+							check_variable = {
+								var = THIS.si_demand_state_pp_required
+								value = 0
+								compare = equals
+							}
 						}
+						set_variable = { THIS.si_demand_state_pp_required = global.si_state_cat_range_10 }
 					}
-					set_variable = { THIS.si_demand_state_pp_required = global.si_state_cat_range_10 }
+					set_variable = { THIS.si_demand_state_pp_take = THIS.si_demand_state_pp_required }
+					multiply_variable = { THIS.si_demand_state_pp_take = -1 }
 				}
-				set_variable = { THIS.si_demand_state_pp_take = THIS.si_demand_state_pp_required }
-				multiply_variable = { THIS.si_demand_state_pp_take = -1 }
 			}
+
 
 		}
 	}

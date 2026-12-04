@@ -32,3 +32,17 @@ SI_shelling_modifier = {
 	supply_factor = -0.2
 	disable_strategic_redeployment = 1
 }
+SI_RST_operation_cooldown_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_SI_resistance_ownership_icon
+}
+SI_RST_recent_uprising_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_SI_resistance_uprising_icon
+
+	resistance_growth = -0.25
+	resistance_target = -0.1
+	compliance_growth = 0.1
+}

@@ -1,0 +1,118 @@
+SI_resistance_cat = {
+
+	SI_rst_operation_decision = {
+		days_remove = var:FROM.rst_operation_days
+
+		days_re_enable = 1
+
+		icon = GFX_SI_resistance_send_decision_icon
+
+		fire_only_once = yes
+
+		on_map_mode = map_only
+
+		allowed = {
+			always = yes
+		}
+
+		state_target = yes
+		target_trigger = {
+			FROM = {
+				check_variable = {
+					var = THIS.operation_type
+					value = 0
+					compare = not_equals
+				}
+			}
+		}
+
+		cancel_trigger = {
+			FROM = {
+				NOT = { is_owned_by = ROOT }
+				is_controlled_by = ROOT
+				NOT = { controller = { has_war_with = ROOT } }
+			}
+		}
+
+		cancel_effect = {
+			SI_RST_reset_state_operation_type = yes
+		}
+
+		cancel_if_not_visible = yes
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SI_RST_operation_cost_tt
+
+				check_variable = {
+					var = ROOT.command_power
+					value = var:FROM.rst_operation_cost
+					compare = greater_than_or_equals
+				}
+			}
+			FROM = {
+				hidden_trigger = {
+					check_variable = {
+						var = THIS.operation_type
+						value = 0
+						compare = not_equals
+					}
+				}
+				NOT = {
+					has_dynamic_modifier = {
+						modifier = SI_RST_operation_cooldown_modifier
+					}
+				}
+				SI_RST_operations_triggers = yes
+			}
+		}
+
+		complete_effect = {
+			add_command_power = var:FROM.rst_operation_cost_take
+			SI_rst_operation_effects_instant = yes
+		}
+
+		remove_effect = {
+			ROOT = {
+				FROM = {
+					SI_rst_operation_effects = yes
+				}
+			}
+			hidden_effect = {
+				FROM = {
+					set_variable = { THIS.operation_type = 0 }
+				}
+			}
+		}
+	}
+
+	SI_RST_recall_approval_decision = {
+		icon = GFX_
+
+		days_re_enable = 1
+
+		fire_only_once = no
+
+		on_map_mode = map_only
+
+		allowed = {
+			always = yes
+		}
+
+		state_target = yes
+		target_trigger = {
+			FROM = {
+				check_variable = {
+					var = THIS.operation_type
+					value = 0
+					compare = not_equals
+				}
+			}
+		}
+
+		complete_effect = {
+			SI_RST_reset_state_operation_type = yes
+		}
+	}
+
+}

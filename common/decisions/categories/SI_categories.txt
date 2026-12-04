@@ -13,3 +13,17 @@ SI_cats = {
 	visible_when_empty = no
 
 }
+SI_resistance_cat = {
+	priority = 1001
+
+	allowed = {
+		always = yes
+	}
+	visible = {
+		always = yes
+	}
+	available = {
+		always = yes
+	}
+	visible_when_empty = no
+}

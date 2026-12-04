@@ -84,6 +84,20 @@ ideas = {
 		# 	}
 		# }
 
+		SI_resistance_ops_cooldown_idea = {
+
+			allowed_civil_war = { always = yes }
+
+			allowed = { always = no }
+		}
+
+		SI_resistance_global_cooldown_idea = {
+
+			allowed_civil_war = { always = yes }
+
+			allowed = { always = no }
+		}
+
 	}
 
 }

@@ -537,3 +537,26 @@ si_state_subject_demand_rules = {
 	}
 
 }
+si_state_resistance_rules = {
+
+	name = "SI_STATE_RESISTANCE_RULES"
+	group = "SI_GENERAL_GROUP"
+	icon = GFX_SI_mini_icon
+
+	default = {
+		name = SI_STATE_RESISTANCE_DEFAULT
+		text = "SI_RULE_STATE_RESISTANCE_DEFAULT"
+		desc = "SI_RULE_STATE_RESISTANCE_DEFAULT_DESC"
+	}
+	option = {
+		name = SI_STATE_RESISTANCE_RESTRICTED
+		text = "SI_RULE_STATE_RESISTANCE_RESTRICTED"
+		desc = "SI_RULE_STATE_RESISTANCE_RESTRICTED_DESC"
+	}
+	option = {
+		name = SI_STATE_RESISTANCE_DISABLED
+		text = "SI_RULE_STATE_RESISTANCE_DISABLED"
+		desc = "SI_RULE_STATE_RESISTANCE_DISABLED_DESC"
+	}
+
+}
