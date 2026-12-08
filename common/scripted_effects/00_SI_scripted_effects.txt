@@ -90,6 +90,13 @@ SI_rst_state_set_operation_vars = {
 		set_variable = { THIS.rst_operation_days = var:global.rst_operation_uprising_days }
 		set_variable = { THIS.rst_operation_cost = var:global.rst_operation_uprising_cost }
 	}
+	if = {
+		limit = {
+			check_variable = { THIS.operation_type = 9 }
+		}
+		set_variable = { THIS.rst_operation_days = var:global.rst_operation_stockpile_raid_days }
+		set_variable = { THIS.rst_operation_cost = var:global.rst_operation_stockpile_raid_cost }
+	}
 
 	set_variable = { THIS.rst_operation_cost_take = THIS.rst_operation_cost }
 	multiply_variable = { THIS.rst_operation_cost_take = -1 }
@@ -103,24 +110,47 @@ SI_rst_state_set_operation_vars = {
 
 }
 SI_rst_operation_effects = {
-	# For scripted gui used like this: ROOT = { FROM = { SI_rst_operation_effects = yes } }
-	# For decision used like this: FROM = { SI_rst_operation_effects = yes }
-	# I dont want to copy this code twice for both of them. It is what it is.
-	if = {
+	# I dont want to copy this code twice for both gui and decisions. It is what it is.
+	if = { # Raise Insurrection
 		limit = {
-			check_variable = { THIS.operation_type = 3 } # Raise Insurrection
+			if = {
+				limit = {
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_lowest
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_amount
+						compare = less_than_or_equals
+					}
+				}
+				check_variable = { THIS.operation_type = 3 }
+			}
+			else = {
+				check_variable = { ROOT.operation_type = 3 }
+			}
 		}
-		add_resistance = 2.5
-		add_compliance = -3.5
-		damage_building = {
-			type = industrial_complex
-			damage = 0.25
-			repair_speed_modifier = -0.25
-		}
-		damage_building = {
-			type = infrastructure
-			damage = 0.25
-			repair_speed_modifier = -0.15
+		random_list = {
+			var:FROM.rst_compliance_var = {
+				add_resistance = -1.5
+				add_compliance = 0.5
+			}
+			25 = {
+				add_resistance = 2.5
+				add_compliance = -3.5
+				damage_building = {
+					type = industrial_complex
+					damage = 0.25
+					repair_speed_modifier = -0.25
+				}
+				damage_building = {
+					type = infrastructure
+					damage = 0.25
+					repair_speed_modifier = -0.15
+				}
+			}
 		}
 		hidden_effect = {
 			PREV = {
@@ -131,9 +161,26 @@ SI_rst_operation_effects = {
 			}
 		}
 	}
-	else_if = {
+	else_if = { # Garrisons Commander Elimination
 		limit = {
-			check_variable = { THIS.operation_type = 4 } # Garrisons Commander Elimination
+			if = {
+				limit = {
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_lowest
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_amount
+						compare = less_than_or_equals
+					}
+				}
+				check_variable = { THIS.operation_type = 4 }
+			}
+			else = {
+				check_variable = { ROOT.operation_type = 4 }
+			}
 		}
 		random_list = {
 			var:THIS.rst_compliance_var = {
@@ -167,21 +214,46 @@ SI_rst_operation_effects = {
 			}
 		}
 	}
-	else_if = {
+	else_if = { # Sabotage Organisation (Factories)
 		limit = {
-			check_variable = { THIS.operation_type = 5 } # Sabotage Organisation (Factories)
+			if = {
+				limit = {
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_lowest
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_amount
+						compare = less_than_or_equals
+					}
+				}
+				check_variable = { THIS.operation_type = 5 }
+			}
+			else = {
+				check_variable = { ROOT.operation_type = 5 }
+			}
 		}
-		add_resistance = 3.5
-		add_compliance = -5.0
-		damage_building = {
-			type = industrial_complex
-			damage = 1
-			repair_speed_modifier = -0.5
-		}
-		damage_building = {
-			type = arms_factory
-			damage = 1
-			repair_speed_modifier = -0.5
+		random_list = {
+			var:THIS.rst_compliance_var = {
+				add_resistance = -2.0
+				add_compliance = 1.0
+			}
+			25 = {
+				add_resistance = 3.5
+				add_compliance = -5.0
+				damage_building = {
+					type = industrial_complex
+					damage = 1
+					repair_speed_modifier = -0.5
+				}
+				damage_building = {
+					type = arms_factory
+					damage = 1
+					repair_speed_modifier = -0.5
+				}
+			}
 		}
 		hidden_effect = {
 			PREV = {
@@ -192,21 +264,46 @@ SI_rst_operation_effects = {
 			}
 		}
 	}
-	else_if = {
+	else_if = { # Sabotage Organisation (Transport Connections)
 		limit = {
-			check_variable = { THIS.operation_type = 6 } # Sabotage Organisation (Transport Connections)
+			if = {
+				limit = {
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_lowest
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_amount
+						compare = less_than_or_equals
+					}
+				}
+				check_variable = { THIS.operation_type = 6 }
+			}
+			else = {
+				check_variable = { ROOT.operation_type = 6 }
+			}
 		}
-		add_resistance = 3.5
-		add_compliance = -5.0
-		damage_building = {
-			type = infrastructure
-			damage = 1
-			repair_speed_modifier = -0.5
-		}
-		damage_building = {
-			type = supply_node
-			damage = 1
-			repair_speed_modifier = -0.5
+		random_list = {
+			var:THIS.rst_compliance_var = {
+				add_resistance = -2.0
+				add_compliance = 1.0
+			}
+			25 = {
+				add_resistance = 3.5
+				add_compliance = -5.0
+				damage_building = {
+					type = infrastructure
+					damage = 1
+					repair_speed_modifier = -0.5
+				}
+				damage_building = {
+					type = supply_node
+					damage = 1
+					repair_speed_modifier = -0.5
+				}
+			}
 		}
 		hidden_effect = {
 			PREV = {
@@ -217,9 +314,26 @@ SI_rst_operation_effects = {
 			}
 		}
 	}
-	else_if = {
+	else_if = { # Rise Partisans
 		limit = {
-			check_variable = { THIS.operation_type = 7 } # Rise Partisans
+			if = {
+				limit = {
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_lowest
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_amount
+						compare = less_than_or_equals
+					}
+				}
+				check_variable = { THIS.operation_type = 7 }
+			}
+			else = {
+				check_variable = { ROOT.operation_type = 7 }
+			}
 		}
 		PREV = {
 			division_template = {
@@ -262,14 +376,31 @@ SI_rst_operation_effects = {
 			PREV = {
 				add_timed_idea = {
 					idea = SI_resistance_global_cooldown_idea
-					days = var:global.rst_operation_rise_partisans_op_cooldown_days
+					days = var:global.rst_operation_rise_partisans_cooldown_days
 				}
 			}
 		}
 	}
-	else_if = {
+	else_if = { # Organise Uprising
 		limit = {
-			check_variable = { THIS.operation_type = 8 } # Organise Uprising
+			if = {
+				limit = {
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_lowest
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_amount
+						compare = less_than_or_equals
+					}
+				}
+				check_variable = { THIS.operation_type = 8 }
+			}
+			else = {
+				check_variable = { ROOT.operation_type = 8 }
+			}
 		}
 		hidden_effect = {
 			controller = {
@@ -311,7 +442,115 @@ SI_rst_operation_effects = {
 			PREV = {
 				add_timed_idea = {
 					idea = SI_resistance_global_cooldown_idea
-					days = var:global.rst_operation_uprising_op_cooldown_days
+					days = var:global.rst_operation_uprising_cooldown_days
+				}
+			}
+		}
+	}
+	else_if = { # Stockpile Raiding
+		limit = {
+			if = {
+				limit = {
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_lowest
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_amount
+						compare = less_than_or_equals
+					}
+				}
+				check_variable = { THIS.operation_type = 9 }
+			}
+			else = {
+				check_variable = { ROOT.operation_type = 9 }
+			}
+		}
+		random_list = {
+			1 = {
+				controller = {
+					if = {
+						limit = {
+							has_equipment = {
+								infantry_equipment > 750
+							}
+						}
+						add_equipment_to_stockpile = {
+							type = infantry_equipment
+							amount = -750
+						}
+					}
+					if = {
+						limit = {
+							has_equipment = {
+								support_equipment > 750
+							}
+						}
+						add_equipment_to_stockpile = {
+							type = support_equipment
+							amount = -750
+						}
+					}
+					random_owned_state = {
+						limit = {
+							arms_factory > 0
+						}
+						damage_building = {
+							type = arms_factory
+							damage = 0.25
+							repair_speed_modifier = -0.5
+						}
+					}
+				}
+			}
+			1 = {
+				controller = {
+					if = {
+						limit = {
+							has_equipment = {
+								infantry_equipment > 2500
+							}
+						}
+						add_equipment_to_stockpile = {
+							type = infantry_equipment
+							amount = -2500
+						}
+					}
+					if = {
+						limit = {
+							has_equipment = {
+								support_equipment > 1500
+							}
+						}
+						add_equipment_to_stockpile = {
+							type = support_equipment
+							amount = -1500
+						}
+					}
+					random_owned_state = {
+						limit = {
+							arms_factory > 0
+						}
+						damage_building = {
+							type = arms_factory
+							damage = 0.5
+							repair_speed_modifier = -0.5
+						}
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			add_dynamic_modifier = {
+				modifier = SI_RST_operation_cooldown_modifier
+				days = var:global.rst_operation_stockpile_raid_state_cooldown_days
+			}
+			PREV = {
+				add_timed_idea = {
+					idea = SI_resistance_global_cooldown_idea
+					days = var:global.rst_operation_stockpile_raid_cooldown_days
 				}
 			}
 		}
@@ -319,9 +558,26 @@ SI_rst_operation_effects = {
 	custom_effect_tooltip = SI_RST_operation_cooldown_tt
 }
 SI_rst_operation_effects_instant = {
-	if = {
+	if = { # Raise Insurrection
 		limit = {
-			check_variable = { THIS.operation_type = 3 } # Raise Insurrection
+			if = {
+				limit = {
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_lowest
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_amount
+						compare = less_than_or_equals
+					}
+				}
+				check_variable = { THIS.operation_type = 3 }
+			}
+			else = {
+				check_variable = { ROOT.operation_type = 3 }
+			}
 		}
 		add_equipment_to_stockpile = {
 			type = infantry_equipment
@@ -332,9 +588,26 @@ SI_rst_operation_effects_instant = {
 			amount = -250
 		}
 	}
-	else_if = {
+	else_if = { # Garrisons Commander Elimination
 		limit = {
-			check_variable = { THIS.operation_type = 4 } # Garrisons Commander Elimination
+			if = {
+				limit = {
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_lowest
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_amount
+						compare = less_than_or_equals
+					}
+				}
+				check_variable = { THIS.operation_type = 4 }
+			}
+			else = {
+				check_variable = { ROOT.operation_type = 4 }
+			}
 		}
 		add_equipment_to_stockpile = {
 			type = infantry_equipment
@@ -345,9 +618,26 @@ SI_rst_operation_effects_instant = {
 			amount = -500
 		}
 	}
-	else_if = {
+	else_if = { # Sabotage Organisation (Factories)
 		limit = {
-			check_variable = { THIS.operation_type = 5 } # Sabotage Organisation (Factories)
+			if = {
+				limit = {
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_lowest
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_amount
+						compare = less_than_or_equals
+					}
+				}
+				check_variable = { THIS.operation_type = 5 }
+			}
+			else = {
+				check_variable = { ROOT.operation_type = 5 }
+			}
 		}
 		add_equipment_to_stockpile = {
 			type = infantry_equipment
@@ -358,9 +648,26 @@ SI_rst_operation_effects_instant = {
 			amount = -1000
 		}
 	}
-	else_if = {
+	else_if = { # Sabotage Organisation (Transport Connections)
 		limit = {
-			check_variable = { THIS.operation_type = 6 } # Sabotage Organisation (Transport Connections)
+			if = {
+				limit = {
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_lowest
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_amount
+						compare = less_than_or_equals
+					}
+				}
+				check_variable = { THIS.operation_type = 6 }
+			}
+			else = {
+				check_variable = { ROOT.operation_type = 6 }
+			}
 		}
 		add_equipment_to_stockpile = {
 			type = infantry_equipment
@@ -371,9 +678,26 @@ SI_rst_operation_effects_instant = {
 			amount = -1500
 		}
 	}
-	else_if = {
+	else_if = { # Rise Partisans
 		limit = {
-			check_variable = { THIS.operation_type = 7 } # Rise Partisans
+			if = {
+				limit = {
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_lowest
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_amount
+						compare = less_than_or_equals
+					}
+				}
+				check_variable = { THIS.operation_type = 7 }
+			}
+			else = {
+				check_variable = { ROOT.operation_type = 7 }
+			}
 		}
 		add_equipment_to_stockpile = {
 			type = infantry_equipment
@@ -384,9 +708,26 @@ SI_rst_operation_effects_instant = {
 			amount = -2500
 		}
 	}
-	else_if = {
+	else_if = { # Organise Uprising
 		limit = {
-			check_variable = { THIS.operation_type = 8 } # Organise Uprising
+			if = {
+				limit = {
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_lowest
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_amount
+						compare = less_than_or_equals
+					}
+				}
+				check_variable = { THIS.operation_type = 8 }
+			}
+			else = {
+				check_variable = { ROOT.operation_type = 8 }
+			}
 		}
 		add_manpower = -7500
 		add_equipment_to_stockpile = {
@@ -396,6 +737,36 @@ SI_rst_operation_effects_instant = {
 		add_equipment_to_stockpile = {
 			type = support_equipment
 			amount = -4000
+		}
+	}
+	else_if = { # Stockpile Raiding
+		limit = {
+			if = {
+				limit = {
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_lowest
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = THIS.operation_type
+						value = var:global.rst_operations_amount
+						compare = less_than_or_equals
+					}
+				}
+				check_variable = { THIS.operation_type = 9 }
+			}
+			else = {
+				check_variable = { ROOT.operation_type = 9 }
+			}
+		}
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = -350
+		}
+		add_equipment_to_stockpile = {
+			type = support_equipment
+			amount = -500
 		}
 	}
 }
@@ -419,6 +790,43 @@ SI_RST_reset_state_operation_type = {
 	hidden_effect = {
 		FROM = {
 			set_variable = { THIS.operation_type = 0 }
+		}
+	}
+}
+SI_set_ai_wishing = {
+	if = {
+		limit = {
+			has_war = yes
+		}
+		random_list = {
+			2 = { # State Demand
+				set_variable = { THIS.si_ai_wants_to_use = 1 }
+			}
+			2 = { # Vassalisation Demand
+				set_variable = { THIS.si_ai_wants_to_use = 2 }
+			}
+			2 = { # Border-War
+				set_variable = { THIS.si_ai_wants_to_use = 6 }
+			}
+			6 = { # Suppressive Arty
+				set_variable = { THIS.si_ai_wants_to_use = 7 }
+			}
+		}
+	}
+	else = {
+		random_list = {
+			2 = { # State Demand
+				set_variable = { THIS.si_ai_wants_to_use = 1 }
+			}
+			3 = { # Vassalisation Demand
+				set_variable = { THIS.si_ai_wants_to_use = 2 }
+			}
+			4 = { # Border-War
+				set_variable = { THIS.si_ai_wants_to_use = 6 }
+			}
+			3 = { # Suppressive Arty
+				set_variable = { THIS.si_ai_wants_to_use = 7 }
+			}
 		}
 	}
 }

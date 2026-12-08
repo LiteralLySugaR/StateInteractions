@@ -139,10 +139,10 @@ scripted_gui = {
 
 				effect_tooltip = { # This bit might look confusing but thats how it works.
 					custom_effect_tooltip = SI_RST_operation_instant_effect_tt
-					ROOT = { SI_rst_operation_effects_instant = yes }
+					THIS = { SI_rst_operation_effects_instant = yes }
 
 					custom_effect_tooltip = SI_RST_operation_effect_tt
-					ROOT = { FROM = { SI_rst_operation_effects = yes } }
+					THIS = { SI_rst_operation_effects = yes }
 				}
 			}
 		}
@@ -177,10 +177,15 @@ scripted_gui = {
 								has_dynamic_modifier = {
 									modifier = SI_RST_operation_cooldown_modifier
 								}
-								is_controlled_by = ROOT
+								
 							}
-							is_owned_by = ROOT
-							controller = { has_war_with = ROOT }
+							custom_trigger_tooltip = {
+								tooltip = SI_RST_owned_not_controlled_tt
+
+								NOT = { is_controlled_by = ROOT }
+								is_owned_by = ROOT
+								controller = { has_war_with = ROOT }
+							}
 						}
 						if = {
 							limit = {

@@ -547,6 +547,14 @@ scripted_gui = {
 						}
 					}
 				}
+
+				if = {
+					limit = {
+						ROOT = { is_ai = yes }
+					}
+					log = "(SI) [ROOT.GetName] demanded [FROM.GetName]"
+				}
+				hidden_effect = { ROOT = { SI_set_ai_wishing = yes } }
 			}
 
 			state_menu_demand_vsl_button_click = {
@@ -706,14 +714,13 @@ scripted_gui = {
 					}
 				}
 
-				# Debug
 				if = {
 					limit = {
 						ROOT = { is_ai = yes }
-						is_debug = yes
 					}
-					log = "(SI) [ROOT.GetName] demanded [FROM.owner.GetName] vassalisation"
+					log = "(SI) [ROOT.GetName] demanded [FROM.owner.GetName] Vassalisation"
 				}
+				hidden_effect = { ROOT = { SI_set_ai_wishing = yes } }
 			}
 
 			state_menu_claim_state_button_click = {
@@ -734,6 +741,14 @@ scripted_gui = {
 				FROM = {
 					add_claim_by = ROOT
 				}
+
+				if = {
+					limit = {
+						ROOT = { is_ai = yes }
+					}
+					log = "(SI) [ROOT.GetName] claimed [FROM.GetName]"
+				}
+				hidden_effect = { ROOT = { SI_set_ai_wishing = yes } }
 			}
 
 			state_menu_core_state_button_click = {
@@ -771,6 +786,13 @@ scripted_gui = {
 						set_variable = { THIS.si_core_state_guns_take = -1500 }
 					}
 				}
+
+				if = {
+					limit = {
+						ROOT = { is_ai = yes }
+					}
+					log = "(SI) [ROOT.GetName] cored [FROM.GetName]"
+				}
 			}
 
 			state_menu_move_capital_button_click = {
@@ -791,6 +813,14 @@ scripted_gui = {
 				ROOT = {
 					set_capital = { state = PREV }
 				}
+
+				if = {
+					limit = {
+						ROOT = { is_ai = yes }
+					}
+					log = "(SI) [ROOT.GetName] moved capital to [FROM.GetName]"
+				}
+				hidden_effect = { ROOT = { SI_set_ai_wishing = yes } }
 			}
 
 			state_menu_border_war_button_click = {
@@ -911,6 +941,14 @@ scripted_gui = {
 						days = 8
 					}
 				}
+
+				if = {
+					limit = {
+						ROOT = { is_ai = yes }
+					}
+					log = "(SI) [ROOT.GetName] started BW at [FROM.GetName]"
+				}
+				hidden_effect = { ROOT = { SI_set_ai_wishing = yes } }
 			}
 
 			state_menu_artillery_button_click = {
@@ -939,6 +977,14 @@ scripted_gui = {
 						scope = ROOT
 					}
 				}
+
+				if = {
+					limit = {
+						ROOT = { is_ai = yes }
+					}
+					log = "(SI) [ROOT.GetName] artillerying [FROM.GetName]"
+				}
+				hidden_effect = { ROOT = { SI_set_ai_wishing = yes } }
 			}
 		}
 
@@ -1312,8 +1358,10 @@ scripted_gui = {
 
 					modifier = {
 						add = 25
-						FROM.owner = {
-							has_war = yes
+						FROM = {
+							owner = {
+								has_war = yes
+							}
 						}
 					}
 
@@ -1398,8 +1446,250 @@ scripted_gui = {
 					modifier = {
 						factor = 0
 						OR = {
+							threat < 0.15
+							check_variable = {
+								var = var:ROOT.si_ai_wants_to_use
+								value = 1
+								compare = not_equals
+							}
+						}
+					}
+				}
+			}
+			state_menu_demand_vsl_button_click = {
+				ai_will_do = {
+					base = 100
+
+					modifier = {
+						factor = 1.5
+						FROM = { owner = { is_major = no } }
+						ROOT = {
+							is_major = yes
+						}
+					}
+
+					modifier = {
+						factor = 0.5
+						FROM = { owner = { is_major = yes } }
+						ROOT = {
+							is_major = no
+						}
+					}
+
+					modifier = {
+						add = 25
+						FROM = { owner = { has_government = ROOT } }
+					}
+
+					modifier = {
+						add = 25
+
+						FROM = {
+							owner = {
+								strength_ratio = {
+									tag = ROOT
+									ratio < 1.25
+								}
+							}
+						}
+					}
+
+					modifier = {
+						add = 50
+
+						FROM = {
+							owner = {
+								strength_ratio = {
+									tag = ROOT
+									ratio < 1.5
+								}
+							}
+						}
+					}
+
+					modifier = {
+						add = -25
+
+						FROM = {
+							owner = {
+								strength_ratio = {
+									tag = ROOT
+									ratio > 0.8
+								}
+							}
+						}
+					}
+
+					modifier = {
+						add = -50
+
+						FROM = {
+							owner = {
+								strength_ratio = {
+									tag = ROOT
+									ratio > 0.6
+								}
+							}
+						}
+					}
+
+					modifier = {
+						factor = 0
+						OR = {
 							threat < 0.2
-							ROOT = { has_idea = SI_major_demands_idea }
+							check_variable = {
+								var = var:ROOT.si_ai_wants_to_use
+								value = 2
+								compare = not_equals
+							}
+						}
+					}
+				}
+			}
+			state_menu_border_war_button_click = {
+				ai_will_do = {
+					base = 100
+
+					modifier = {
+						factor = 1.5
+						FROM = { owner = { is_major = no } }
+						ROOT = {
+							is_major = yes
+						}
+					}
+
+					modifier = {
+						factor = 0.5
+						FROM = { owner = { is_major = yes } }
+						ROOT = {
+							is_major = no
+						}
+					}
+
+					modifier = {
+						add = 25
+
+						FROM = {
+							owner = {
+								strength_ratio = {
+									tag = ROOT
+									ratio < 1.0
+								}
+							}
+						}
+					}
+
+					modifier = {
+						add = 50
+
+						FROM = {
+							owner = {
+								strength_ratio = {
+									tag = ROOT
+									ratio < 1.25
+								}
+							}
+						}
+					}
+
+					modifier = {
+						add = -25
+
+						FROM = {
+							owner = {
+								strength_ratio = {
+									tag = ROOT
+									ratio > 1.0
+								}
+							}
+						}
+					}
+
+					modifier = {
+						add = -50
+
+						FROM = {
+							owner = {
+								strength_ratio = {
+									tag = ROOT
+									ratio > 0.85
+								}
+							}
+						}
+					}
+
+					modifier = {
+						factor = 0
+						OR = {
+							threat < 0.05
+							check_variable = {
+								var = var:ROOT.si_ai_wants_to_use
+								value = 6
+								compare = not_equals
+							}
+						}
+					}
+				}
+			}
+			state_menu_artillery_button_click = {
+				ai_will_do = {
+					base = 100
+
+					modifier = {
+						factor = 0.5
+						FROM = {
+							is_owned_by = ROOT
+						}
+					}
+
+					modifier = {
+						add = 25
+
+						ROOT = {
+							surrender_progress > 0.25
+						}
+					}
+
+					modifier = {
+						add = 35
+
+						ROOT = {
+							surrender_progress > 0.5
+						}
+					}
+
+					modifier = {
+						add = 50
+
+						ROOT = {
+							surrender_progress > 0.65
+						}
+					}
+
+					modifier = {
+						add = 65
+
+						ROOT = {
+							surrender_progress > 0.75
+						}
+					}
+
+					modifier = {
+						factor = 0
+						OR = {
+							FROM = {
+								owner = {
+									OR = {
+										is_subject_of = ROOT
+										is_in_faction_with = ROOT
+									}
+								}
+							}
+							check_variable = {
+								var = var:ROOT.si_ai_wants_to_use
+								value = 7
+								compare = not_equals
+							}
 						}
 					}
 				}

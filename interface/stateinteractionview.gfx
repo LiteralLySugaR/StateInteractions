@@ -123,13 +123,13 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_SI_resistance_operations_strip"
 		textureFile = "gfx/interface/ResistanceOperationsStrip.dds"
-		noOfFrames = 8
+		noOfFrames = 9
 	}
 
 	spriteType = {
 		name = "GFX_SI_resistance_operations_dim_strip"
 		textureFile = "gfx/interface/ResistanceOperationsDimStrip.dds"
-		noOfFrames = 8
+		noOfFrames = 9
 	}
 
 	spriteType = {

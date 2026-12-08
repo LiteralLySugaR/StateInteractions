@@ -38,6 +38,12 @@ defined_text = {
 		localization_key = SI_RST_organise_uprising_text
 	}
 	text = {
+		trigger = {
+			check_variable = { ROOT.operation_type = 9 }
+		}
+		localization_key = SI_RST_stockpile_raid_text
+	}
+	text = {
 		localization_key = SI_RST_default_operation_text
 	}
 }
@@ -81,6 +87,12 @@ defined_text = {
 		localization_key = SI_RST_operation_organise_uprising_text
 	}
 	text = {
+		trigger = {
+			check_variable = { ROOT.operation_type = 9 }
+		}
+		localization_key = SI_RST_operation_stockpile_raid_text
+	}
+	text = {
 		localization_key = SI_RST_operation_cheese_text
 	}
 }
@@ -89,39 +101,45 @@ defined_text = {
 
 	text = {
 		trigger = {
-			FROM = { check_variable = { THIS.operation_type = 3 } }
+			check_variable = { FROM.operation_type = 3 }
 		}
 		localization_key = SI_RST_operation_raise_insurrection_text
 	}
 	text = {
 		trigger = {
-			FROM = { check_variable = { THIS.operation_type = 4 } }
+			check_variable = { FROM.operation_type = 4 }
 		}
 		localization_key = SI_RST_operation_garrisons_commander_elimination_text
 	}
 	text = {
 		trigger = {
-			FROM = { check_variable = { THIS.operation_type = 5 } }
+			check_variable = { FROM.operation_type = 5 }
 		}
 		localization_key = SI_RST_operation_sabotage_organisation_factories_text
 	}
 	text = {
 		trigger = {
-			FROM = { check_variable = { THIS.operation_type = 6 } }
+			check_variable = { FROM.operation_type = 6 }
 		}
 		localization_key = SI_RST_operation_sabotage_organisation_transport_connections_text
 	}
 	text = {
 		trigger = {
-			FROM = { check_variable = { THIS.operation_type = 7 } }
+			check_variable = { FROM.operation_type = 7 }
 		}
 		localization_key = SI_RST_operation_rise_partisans_text
 	}
 	text = {
 		trigger = {
-			FROM = { check_variable = { THIS.operation_type = 8 } }
+			check_variable = { FROM.operation_type = 8 }
 		}
 		localization_key = SI_RST_operation_organise_uprising_text
+	}
+	text = {
+		trigger = {
+			check_variable = { FROM.operation_type = 9 }
+		}
+		localization_key = SI_RST_operation_stockpile_raid_text
 	}
 	text = {
 		localization_key = SI_RST_operation_cheese_text
@@ -132,39 +150,66 @@ defined_text = {
 
 	text = {
 		trigger = {
-			FROM = { check_variable = { THIS.operation_type = 3 } }
+			OR = {
+				check_variable = { THIS.operation_type = 3 }
+				check_variable = { ROOT.operation_type = 3 }
+			}
 		}
 		localization_key = "[?global.rst_operation_raise_insurrection_cooldown_days]"
 	}
 	text = {
 		trigger = {
-			FROM = { check_variable = { THIS.operation_type = 4 } }
+			OR = {
+				check_variable = { THIS.operation_type = 4 }
+				check_variable = { ROOT.operation_type = 4 }
+			}
 		}
 		localization_key = "[?global.rst_operation_garrisons_commander_cooldown_days]"
 	}
 	text = {
 		trigger = {
-			FROM = { check_variable = { THIS.operation_type = 5 } }
+			OR = {
+				check_variable = { THIS.operation_type = 5 }
+				check_variable = { ROOT.operation_type = 5 }
+			}
 		}
 		localization_key = "[?global.rst_operation_factory_sabotage_cooldown_days]"
 	}
 	text = {
 		trigger = {
-			FROM = { check_variable = { THIS.operation_type = 6 } }
+			OR = {
+				check_variable = { THIS.operation_type = 6 }
+				check_variable = { ROOT.operation_type = 6 }
+			}
 		}
 		localization_key = "[?global.rst_operation_roads_sabotage_cooldown_days]"
 	}
 	text = {
 		trigger = {
-			FROM = { check_variable = { THIS.operation_type = 7 } }
+			OR = {
+				check_variable = { THIS.operation_type = 7 }
+				check_variable = { ROOT.operation_type = 7 }
+			}
 		}
-		localization_key = "[?global.rst_operation_rise_partisans_op_cooldown_days]"
+		localization_key = "[?global.rst_operation_rise_partisans_cooldown_days]"
 	}
 	text = {
 		trigger = {
-			FROM = { check_variable = { THIS.operation_type = 8 } }
+			OR = {
+				check_variable = { THIS.operation_type = 8 }
+				check_variable = { ROOT.operation_type = 8 }
+			}
 		}
-		localization_key = "[?global.rst_operation_uprising_op_cooldown_days]"
+		localization_key = "[?global.rst_operation_uprising_cooldown_days]"
+	}
+	text = {
+		trigger = {
+			OR = {
+				check_variable = { THIS.operation_type = 9 }
+				check_variable = { ROOT.operation_type = 9 }
+			}
+		}
+		localization_key = "[?global.rst_operation_stockpile_raid_cooldown_days]"
 	}
 	text = {
 		localization_key = "[?global.rst_operation_default_cooldown_days]"

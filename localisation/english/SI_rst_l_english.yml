@@ -28,6 +28,7 @@
   SI_RST_sabotage_organisation_transport_connections_text:0 "We shall send sabotage teams to disrupt the transport connections in hands of our occupiers. Hitting enemy's logistics may improve the situation on the front."
   SI_RST_rise_partisans_text:0 "We will organise the partisans movement in the state against [FROM.controller.GetAdjective] occupation."
   SI_RST_organise_uprising_text:0 "Our people will be armed against the occupiers. They will rise and fight, for everything we believe in, for the fallen comrades and their future."
+  SI_RST_stockpile_raid_text:0 "To weaken enemy war machine, we must strike it's stockpile by infiltrating into their neighbouring states."
 
   SI_RST_operation_title:0 "§O[GetOperationName]§!"
   SI_RST_operation_cheese_text:0 "Release THE CHEESE"
@@ -37,6 +38,7 @@
   SI_RST_operation_sabotage_organisation_transport_connections_text:0 "Sabotage Organisation (Transport Lines)"
   SI_RST_operation_rise_partisans_text:0 "Rise Partisans"
   SI_RST_operation_organise_uprising_text:0 "Organise Uprising"
+  SI_RST_operation_stockpile_raid_text:0 "Stockpile Raiding"
 
   SI_rst_operation_decision:0 "[SiRstStateOperationName] in [FROM.GetName]"
   SI_rst_operation_decision_desc:0 "The operation has been approved, it will only begin once the order is given.\n§RWill automatically abort once state control regained.§!"
@@ -52,6 +54,10 @@
   SI_RST_major_op_conclusion_tt:0 "§R§YMajor Operation Conclusion§! will be in effect for §Y[PREV.PREV.FROM.GetName]§! which will last for §Y[SiRstMajorOpDays] days§!§!."
   SI_RST_tool_no_operation_approved_tt:0 "Has not approved any operations in other states."
   SI_RST_operation_reset_tt:0 "§RThe operation will be recalled.§!"
+  SI_RST_any_state_control_tt:0 "Controls §Y[FROM.GetName]§!"
+  SI_RST_any_state_control_owned_tt:0 "Controls at least §Y1§! Owned State"
+  SI_RST_owned_not_controlled_tt:0 "Is §YOwned§! by §YUs§!, under §YEnemy Control§!."
+  SI_RST_stockpile_amount_tt:0 "Has light equipment stockpile ready to be destroyed."
 
   SI_resistance_ops_cooldown_idea:0 "Recent Operation Conclusion"
   SI_resistance_global_cooldown_idea:0 "Major Operation Conclusion"

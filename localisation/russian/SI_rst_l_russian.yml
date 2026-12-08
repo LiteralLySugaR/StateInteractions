@@ -28,6 +28,7 @@
   SI_RST_sabotage_organisation_transport_connections_text:0 "Мы должны отправить диверсионные группы для подрыва узлов снабжения и передвижения в лапах врага. Удар по логистике врага может облегчить ситуацию на фронте."
   SI_RST_rise_partisans_text:0 "Огранизуем портазанское движение в регионе против [FROM.controller.GetAdjective] оккупации."
   SI_RST_organise_uprising_text:0 "Наш народ восстанет с оружием против оккупантов. Мы поднимемся и будем сражаться за всё во что верим, за павших товарищей и наше будующее."
+  SI_RST_stockpile_raid_text:0 "Для ослабления вражеской военной машины, мы должны ударить по их запасам, внедряясь в их соседние регионы."
 
   SI_RST_operation_title:0 "§O[GetOperationName]§!"
   SI_RST_operation_cheese_text:0 "Выпустить СЫР"
@@ -37,6 +38,7 @@
   SI_RST_operation_sabotage_organisation_transport_connections_text:0 "Организация Диверсии (Транспортные Узлы)"
   SI_RST_operation_rise_partisans_text:0 "Поднятие Партизан"
   SI_RST_operation_organise_uprising_text:0 "Организация Восстания"
+  SI_RST_operation_stockpile_raid_text:0 "Набег на Запасы"
 
   SI_rst_operation_decision:0 "[SiRstStateOperationName] в [FROM.GetName]"
   SI_rst_operation_decision_desc:0 "Операция получила одобрение, она начнётся как только будет дан приказ.\n§RБудет автоматически отменена как только контроль над регионом будет возвращён.§!"
@@ -52,6 +54,10 @@
   SI_RST_major_op_conclusion_tt:0 "§R§YОкончаие Крупной Операции§! будет действовать для §Y[PREV.PREV.FROM.GetName]§! что продлится §Y[SiRstMajorOpDays] дней§!§!."
   SI_RST_tool_no_operation_approved_tt:0 "Операции в других регионах не одорбрены."
   SI_RST_operation_reset_tt:0 "§RОперация будет отозвана.§!"
+  SI_RST_any_state_control_tt:0 "Контролирует §Y[FROM.GetName]§!"
+  SI_RST_any_state_control_owned_tt:0 "Контролирует как минимум §Y1§! Регион под властью"
+  SI_RST_owned_not_controlled_tt:0 "§YВладеем Им§!, но под §YКонтролем Врага§!."
+  SI_RST_stockpile_amount_tt:0 "Имеет легкое вооружение, возможное к уничтожению"
 
   SI_resistance_ops_cooldown_idea:0 "Завершение Недавних Операций"
   SI_resistance_global_cooldown_idea:0 "Окончаие Крупной Операции"
